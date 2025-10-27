@@ -6,21 +6,21 @@
 int main()
 {
 	
-	int month, year;
+	int month, year;// the input month and year
 	do{
 		std::cout << "Enter month (1-12): ";
 		std::cin >> month;
 		if (month < 1 || month > 12) {
 			std::cout << "Invalid input. Please enter a valid month (1-12) and a non-negative year." << std::endl;
 		}
-	} while (month < 1 || month > 12);
+	} while (month < 1 || month > 12);// Input validation for month
 	
-	std::cout << "Enter a year: ";
+	std::cout << "Enter a year: ";// No validation for year as negative years are acceptable in some calendars
 	std::cin >> year;
 
 	int daysInMonth{};
 
-	switch (month) {
+	switch (month) {// Determine days in month and determines if leap year for February
 		case 1: case 3: case 5: case 7: case 8: case 10: case 12:
 			daysInMonth = 31;
 		break;
