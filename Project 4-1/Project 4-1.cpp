@@ -22,10 +22,10 @@ int main()
 
 	switch (month) {
 		case 1: case 3: case 5: case 7: case 8: case 10: case 12:
-		std::cout << "31 days" << std::endl;
+			daysInMonth = 31;
 		break;
 		case 4: case 6: case 9: case 11:
-			std::cout << "30 days" << std::endl;
+			daysInMonth = 30;
 			break;
 		case 2:
 			bool isLeapYear;
@@ -57,18 +57,9 @@ int main()
 			daysInMonth = 0;
 			break;
 	}
-
+	std::cout << daysInMonth << " days" << std::endl;
 
 	return 0;
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
