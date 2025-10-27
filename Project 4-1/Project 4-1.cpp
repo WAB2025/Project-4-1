@@ -5,23 +5,61 @@
 
 int main()
 {
-    int month, year:
-
+	
+	int month, year;
 	do{
-		std::cin >> month >> year;
-		if (month < 1 || month > 12 || year < 0) {
+		std::cout << "Enter month (1-12): ";
+		std::cin >> month;
+		if (month < 1 || month > 12) {
 			std::cout << "Invalid input. Please enter a valid month (1-12) and a non-negative year." << std::endl;
 		}
-	} while (month < 1 || month > 12 || year < 0);
+	} while (month < 1 || month > 12);
 	
-	std::cout << "Enter month and year (1-12): ";
+	std::cout << "Enter a year: ";
 	std::cin >> year;
+
+	int daysInMonth{};
 
 	switch (month) {
 		case 1: case 3: case 5: case 7: case 8: case 10: case 12:
 		std::cout << "31 days" << std::endl;
 		break;
 		case 4: case 6: case 9: case 11:
+			std::cout << "30 days" << std::endl;
+			break;
+		case 2:
+			bool isLeapYear;
+			if (year % 100 == 0) {
+				if (year % 400 == 0) {
+					isLeapYear = true;
+				}
+				else {
+					isLeapYear = false;
+				}
+			}
+			else {
+				if (year % 4 == 0) {
+					isLeapYear = true;
+				}
+				else {
+					isLeapYear = false;
+				}
+			}
+
+			if (isLeapYear) {
+				daysInMonth = 29;
+			}
+			else {
+				daysInMonth = 28;
+			}
+			break;
+		default: // Should not be reached due to input validation
+			daysInMonth = 0;
+			break;
+	}
+
+
+	return 0;
 }
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
